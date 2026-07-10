@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chuyển đổi đơn vị Feet và Meters</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 600px; text-align: left; margin-top: 20px; }
+        th, td { border: 1px solid #dddddd; padding: 8px; }
+        th { background-color: #f2f2f2; }
+        .divider { background-color: #f9f9f9; width: 20px; text-align: center; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2>HỆ THỐNG CHUYỂN ĐỔI ĐƠN VỊ THỜI TIME-REAL</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Feet</th>
+            <th>Meters</th>
+            <th class="divider">|</th>
+            <th>Meters</th>
+            <th>Feet</th>
+        </tr>
+    </thead>
+    <tbody id="table-body">
+        </tbody>
+</table>
+
+<script>
+    // ==========================================================
+    // 1. CÁC HÀM LOGIC CHUYỂN ĐỔI THUẦN TÚY (BUSINESS LOGIC)
+    // ==========================================================
+    
+    // Hàm chuyển từ Feet sang Meters
+    function footToMeter(foot) {
+        return 0.305 * foot;
+    }
+
+    // Hàm chuyển từ Meters sang Feet
+    function meterToFoot(meter) {
+        return 3.279 * meter;
+    }
+
+    // ==========================================================
+    // 2. LOGIC ĐIỀU PHỐI VÀ HIỂN THỊ (UI RENDER LOGIC)
+    // ==========================================================
+    function renderConversionTable() {
+        const tbody = document.getElementById("table-body");
+        let htmlContent = "";
+
+        // Chạy vòng lặp 10 lần tương ứng với 10 dòng trong bảng của đề bài
+        for (let i = 1; i <= 10; i++) {
+            // Cột bên trái: Feet chạy từ 1.0, 2.0 ... đến 10.0
+            let currentFoot = i * 1.0;
+            let calculatedMeter = footToMeter(currentFoot);
+
+            // Cột bên phải: Meters chạy từ 20.0, 25.0 ... đến 65.0
+            // Công thức bước nhảy: 20 + (i - 1) * 5
+            let currentMeter = 20.0 + (i - 1) * 5;
+            let calculatedFoot = meterToFoot(currentMeter);
+
+            // Nối chuỗi tạo thành các dòng <tr> (Định dạng lấy đúng 3 chữ số thập phân)
+            htmlContent += `
+                <tr>
+                    <td>${currentFoot.toFixed(1)}</td>
+                    <td>${calculatedMeter.toFixed(3)}</td>
+                    <td class="divider">|</td>
+                    <td>${currentMeter.toFixed(1)}</td>
+                    <td>${calculatedFoot.toFixed(3)}</td>
+                </tr>
+            `;
+        }
+
+        // Đổ toàn bộ dữ liệu vào thẻ tbody
+        tbody.innerHTML = htmlContent;
+    }
+
+    // Kích hoạt hàm hiển thị ngay khi trang web được tải xong
+    renderConversionTable();
+</script>
+
+</body>
+</html>
